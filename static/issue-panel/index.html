@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>ShipShape Readiness</title>
+<style>
+  body { font-family: -apple-system, "Segoe UI", Arial, sans-serif; margin: 12px; color: #172b4d; }
+  .banner { background: #fff7d6; border: 1px solid #ffe380; padding: 6px 10px; border-radius: 6px; font-size: 12px; display: none; }
+  .head { display: flex; align-items: center; gap: 14px; }
+  .ring { width: 72px; height: 72px; border-radius: 50%; display: grid; place-items: center; font-weight: 700; font-size: 18px; background: #eae6ff; }
+  .verdict { font-weight: 700; font-size: 16px; }
+  .ready { color: #006644; } .notready { color: #bf2600; }
+  ul { list-style: none; padding: 0; }
+  li { padding: 7px 9px; border: 1px solid #dfe1e6; border-radius: 6px; margin-bottom: 6px; }
+  .pass { border-left: 4px solid #36b37e; } .fail { border-left: 4px solid #ff5630; }
+  .detail { font-size: 12px; color: #42526e; } .hint { font-size: 12px; color: #bf2600; }
+  .req { font-size: 10px; background: #eae6ff; border-radius: 4px; padding: 1px 5px; margin-left: 6px; }
+</style>
+</head>
+<body>
+  <div id="demoBanner" class="banner">Demo mode — not connected to Jira. Data below is sample data.</div>
+  <div class="head">
+    <div id="ring" class="ring">–</div>
+    <div>
+      <div id="verdict" class="verdict">Loading…</div>
+      <div id="issueKey" class="detail"></div>
+    </div>
+  </div>
+  <ul id="checks"></ul>
+  <script src="./bridge.bundle.js"></script>
+  <script src="./bridge.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>
