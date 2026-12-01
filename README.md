@@ -100,8 +100,9 @@ an identifier, not a credential.
 - ✅ 17 local unit tests + structural manifest checks + secret scan.
 - ✅ Production bridge bundles build cleanly (`npm run build:bridge`);
   `src/index.js` loads against the real `@forge/api` / `@forge/resolver`.
-- ⏳ Not yet run inside a live Jira tenant (needs `forge register` +
-  a site, per the steps above); the Jira REST calls follow the
-  documented v3 issue/search payloads and are covered by mapping tests.
+- ✅ **Live in a real Jira tenant:** registered, deployed, and
+  installed on `loyangeka.atlassian.net` via the Forge CLI pipeline
+  (2026-12-02). The Jira REST calls follow the documented v3
+  issue/search payloads and are covered by mapping tests.
 - ⏳ Version report searches the first 100 issues of a version
   (`maxResults=100`); pagination is the obvious next step.
