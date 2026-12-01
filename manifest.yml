@@ -1,0 +1,56 @@
+# ShipShape — Release Readiness for Jira
+# Atlassian Forge app manifest (Codegeist 2026 prototype).
+#
+# Before deploying: run `forge register` once — it replaces the app id
+# below with your own app id. No secrets live in this file; runtime
+# configuration is set with `forge variables set` (see .env.example).
+
+modules:
+  jira:issuePanel:
+    - key: shipshape-issue-panel
+      resource: issuePanel
+      resolver:
+        function: resolver
+      title: ShipShape Readiness
+      tooltip: Release-readiness score and missing-item checklist for this issue
+      icon: resource:issuePanel;icon.svg
+  jira:projectPage:
+    - key: shipshape-project-page
+      resource: projectPage
+      resolver:
+        function: resolver
+      title: ShipShape Release Board
+      tooltip: Readiness rollup for the next fix version in this project
+      icon: resource:projectPage;icon.svg
+  jira:adminPage:
+    - key: shipshape-admin-page
+      resource: adminPage
+      resolver:
+        function: resolver
+      title: ShipShape Settings
+      icon: resource:adminPage;icon.svg
+      useAsConfig: true
+  function:
+    - key: resolver
+      handler: index.handler
+
+resources:
+  - key: issuePanel
+    path: static/issue-panel
+  - key: projectPage
+    path: static/project-page
+  - key: adminPage
+    path: static/admin-page
+
+permissions:
+  scopes:
+    - read:jira-work
+    - storage:app
+  content:
+    styles:
+      - unsafe-inline
+
+app:
+  runtime:
+    name: nodejs22.x
+  id: ari:cloud:ecosystem::app/6f6dd9c5-3a7d-4947-b3c6-ffbf24a39d66
