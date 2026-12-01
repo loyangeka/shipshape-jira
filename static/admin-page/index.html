@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>ShipShape Settings</title>
+<style>
+  body { font-family: -apple-system, "Segoe UI", Arial, sans-serif; margin: 16px; color: #172b4d; max-width: 560px; }
+  .banner { background: #fff7d6; border: 1px solid #ffe380; padding: 6px 10px; border-radius: 6px; font-size: 12px; display: none; }
+  label { display: block; margin: 10px 0 4px; font-weight: 600; }
+  input[type="text"], input[type="number"] { width: 100%; padding: 7px; }
+  fieldset { border: 1px solid #dfe1e6; border-radius: 8px; margin-top: 12px; }
+  .check { font-weight: 400; }
+  button { margin-top: 14px; padding: 8px 14px; }
+  #saved { color: #006644; font-weight: 700; }
+</style>
+</head>
+<body>
+  <div id="demoBanner" class="banner">Demo mode — settings are not persisted.</div>
+  <h2>ShipShape settings</h2>
+  <form id="form">
+    <label for="minScore">Minimum readiness score (0–100)</label>
+    <input id="minScore" type="number" min="0" max="100" required />
+    <label for="acLabel">Acceptance-criteria label</label>
+    <input id="acLabel" type="text" required />
+    <fieldset><legend>Required checks (must pass regardless of score)</legend><div id="required"></div></fieldset>
+    <fieldset><legend>Disabled checks</legend><div id="disabled"></div></fieldset>
+    <button type="submit">Save settings</button>
+    <span id="saved"></span>
+  </form>
+  <script src="./bridge.bundle.js"></script>
+  <script src="./bridge.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>
