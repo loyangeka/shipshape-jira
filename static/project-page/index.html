@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>ShipShape Release Board</title>
+<style>
+  body { font-family: -apple-system, "Segoe UI", Arial, sans-serif; margin: 16px; color: #172b4d; }
+  .banner { background: #fff7d6; border: 1px solid #ffe380; padding: 6px 10px; border-radius: 6px; font-size: 12px; display: none; }
+  .cards { display: flex; gap: 10px; flex-wrap: wrap; margin: 12px 0; }
+  .card { border: 1px solid #dfe1e6; border-radius: 8px; padding: 10px 14px; min-width: 110px; }
+  .card b { font-size: 22px; display: block; }
+  table { border-collapse: collapse; width: 100%; }
+  td, th { border-bottom: 1px solid #dfe1e6; padding: 6px 8px; text-align: left; font-size: 13px; }
+  input, button { padding: 7px 10px; font-size: 14px; }
+  .ready { color: #006644; font-weight: 700; } .notready { color: #bf2600; font-weight: 700; }
+</style>
+</head>
+<body>
+  <div id="demoBanner" class="banner">Demo mode — not connected to Jira. Data below is sample data.</div>
+  <h2>Release readiness board</h2>
+  <form id="form">
+    <input id="version" placeholder="Fix version, e.g. 1.4.0" required />
+    <button type="submit">Check version</button>
+  </form>
+  <div id="out"></div>
+  <script src="./bridge.bundle.js"></script>
+  <script src="./bridge.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>
