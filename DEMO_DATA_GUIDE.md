@@ -5,6 +5,16 @@ proyek **shipshape-dev (SD)**, supaya panel ShipShape menunjukkan
 kontras **READY** vs **NOT READY** untuk screenshot dan video demo.
 Total waktu: ±5 menit. Semua langkah dari HP/browser biasa.
 
+> **SUDAH DIBUAT & TERVERIFIKASI LIVE (2 Des 2026):** SD-1 =
+> Issue B (blocker, To Do), SD-2 = Issue A → panel **skor 100,
+> READY, 8/8 check lolos**, SD-3 = Issue C → panel **skor 23,
+> NOT READY, "Blocked by SD-1"**. Panel dibuka lewat ikon grid
+> **"View app actions"** di issue view → **ShipShape Readiness**.
+> Catatan lapangan: field *Story point estimate* awalnya tidak ada
+> di proyek ini — ditambahkan sekali lewat Space settings → Fields
+> → Add field, lalu dimasukkan ke layout Task. Panduan di bawah
+> tetap berlaku untuk membuat ulang dari nol.
+
 Hasil akhir yang dibuat:
 
 | Issue | Peran | Hasil panel yang diharapkan |
@@ -82,13 +92,29 @@ nol — panel menyebut key blocker-nya secara eksplisit.
 
 ## Bonus — Release Board (screenshot #3)
 
-1. Di proyek SD: **Project settings → Versions** → buat version
+> **STATUS TERVERIFIKASI (2 Des 2026):** proyek team-managed
+> `shipshape-dev` **tidak punya fitur Releases/Versions sama
+> sekali** — tidak ada toggle Releases di Features, tidak ada
+> halaman Versions, tidak ada field Fix Version. Jadi version
+> `v1.0` **tidak bisa dibuat di proyek ini**, dan Release Board
+> akan menampilkan keadaan kosong (0 issues) untuk nama versi apa
+> pun. Halaman board-nya sendiri terverifikasi tampil dan berfungsi
+> (form nama versi + tombol Check version). Untuk demo Release
+> Board **berisi data**, pakai proyek **company-managed** (tipe itu
+> punya Versions): buat proyek baru tipe company-managed, buat
+> version `v1.0` di Project settings → Versions, set Fix Version
+> di issue A/B/C, lalu buka ShipShape Release Board di proyek itu
+> (app sudah ter-install site-wide, tidak perlu install ulang).
+
+Langkah aslinya (berlaku di proyek company-managed):
+
+1. Di proyek: **Project settings → Versions** → buat version
    bernama `v1.0`.
 2. Buka issue A, B, C satu per satu → set field **Fix version** ke
    `v1.0`. *(Kalau field belum muncul, tambahkan lewat menu •••
    seperti story points.)*
 3. Buka halaman proyek → halaman **ShipShape Release Board** →
-   pilih version `v1.0`: tampil total issue, skor rata-rata, daftar
+   isi version `v1.0`: tampil total issue, skor rata-rata, daftar
    top blockers, dan tabel readiness per issue.
 
 ## Bonus — Halaman Settings (screenshot #4)
