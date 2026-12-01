@@ -1,0 +1,24 @@
+{
+  "dependencies": {
+    "@forge/api": "^5.0.0",
+    "@forge/resolver": "^1.6.0"
+  },
+  "description": "ShipShape \u2014 release-readiness scoring and checklists for Jira issues and versions (Atlassian Forge, Codegeist 2026 prototype).",
+  "engines": {
+    "node": ">=20"
+  },
+  "license": "MIT",
+  "name": "shipshape-jira",
+  "private": true,
+  "scripts": {
+    "check": "node scripts/check.js",
+    "lint:manifest": "node scripts/check.js --manifest-only",
+    "test": "node --test",
+    "build:bridge": "esbuild ui-bridge/bridge.prod.js --bundle --format=iife --outfile=static/issue-panel/bridge.bundle.js && esbuild ui-bridge/bridge.prod.js --bundle --format=iife --outfile=static/project-page/bridge.bundle.js && esbuild ui-bridge/bridge.prod.js --bundle --format=iife --outfile=static/admin-page/bridge.bundle.js"
+  },
+  "version": "0.1.0",
+  "devDependencies": {
+    "@forge/bridge": "^4.0.0",
+    "esbuild": "^0.24.0"
+  }
+}
