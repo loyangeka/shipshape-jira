@@ -101,10 +101,15 @@ nol — panel menyebut key blocker-nya secara eksplisit.
 > pun. Halaman board-nya sendiri terverifikasi tampil dan berfungsi
 > (form nama versi + tombol Check version). Untuk demo Release
 > Board **berisi data**, pakai proyek **company-managed** (tipe itu
-> punya Versions): buat proyek baru tipe company-managed, buat
-> version `v1.0` di Project settings → Versions, set Fix Version
-> di issue A/B/C, lalu buka ShipShape Release Board di proyek itu
-> (app sudah ter-install site-wide, tidak perlu install ulang).
+> punya Versions). **SUDAH DIBUAT (2 Des 2026): proyek
+> `ShipShape Demo` (SSD)** — version `v1.0` ada, SSD-1/SSD-2/SSD-3
+> terpasang Fix Version `v1.0`, SSD-3 `is blocked by` SSD-1, dan
+> Release Board-nya terverifikasi menampilkan data asli:
+> **3 issues, 1 ready, 2 not ready, avg score 62, verdict
+> "NO release ready"** (SSD-2 = 100 READY, SSD-1 = 62, SSD-3 = 23).
+> Halaman Release Board di SSD ditambahkan ke navigasi proyek
+> lewat Add to navigation → Apps. Panel SSD-2 juga terverifikasi
+> 100 READY 8/8. Untuk video/screenshot board, pakai proyek SSD.
 
 Langkah aslinya (berlaku di proyek company-managed):
 
