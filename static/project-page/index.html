@@ -116,6 +116,16 @@
   .error { background: var(--red-bg); border: 1px solid #ffbdad; color: var(--red); font-weight: 600; }
   .skel { border-radius: 12px; height: 92px; margin-top: 16px; background: linear-gradient(90deg, #ebecf0 25%, #f4f5f7 50%, #ebecf0 75%); background-size: 200% 100%; animation: shimmer 1.2s infinite; display: none; }
   @keyframes shimmer { from { background-position: 200% 0; } to { background-position: -200% 0; } }
+  .trend { margin-top: 20px; display: none; }
+  .trend h3 { font-size: 13px; letter-spacing: .8px; text-transform: uppercase; color: var(--ink-2); margin: 0 0 9px; }
+  .trend-grid { display: grid; grid-template-columns: 1.7fr 1fr; gap: 12px; }
+  @media (max-width: 720px) { .trend-grid { grid-template-columns: 1fr; } }
+  .chart-card, .forecast-card { background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; }
+  .chart-card svg { width: 100%; height: auto; display: block; }
+  .f-title { font-size: 11px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; color: var(--ink-3); }
+  .f-big { font-size: 21px; font-weight: 800; margin-top: 6px; letter-spacing: -.2px; }
+  .f-big.ok { color: var(--green); } .f-big.warn { color: #974f0c; } .f-big.bad { color: var(--red); }
+  .f-sub { font-size: 12.5px; color: var(--ink-2); line-height: 1.5; margin-top: 4px; }
   .foot { margin-top: 16px; font-size: 11px; color: var(--ink-3); text-align: center; font-weight: 600; letter-spacing: .3px; }
 </style>
 </head>
@@ -146,6 +156,7 @@
       <div id="verdictBanner" class="verdict-banner"></div>
       <div id="skel" class="skel"></div>
       <div id="out"></div>
+      <div id="trend" class="trend"></div>
       <div id="empty" class="empty"></div>
       <div id="error" class="error"></div>
     </div>
