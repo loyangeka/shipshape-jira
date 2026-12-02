@@ -5,29 +5,153 @@
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>ShipShape Settings</title>
 <style>
-  body { font-family: -apple-system, "Segoe UI", Arial, sans-serif; margin: 16px; color: #172b4d; max-width: 560px; }
-  .banner { background: #fff7d6; border: 1px solid #ffe380; padding: 6px 10px; border-radius: 6px; font-size: 12px; display: none; }
-  label { display: block; margin: 10px 0 4px; font-weight: 600; }
-  input[type="text"], input[type="number"] { width: 100%; padding: 7px; }
-  fieldset { border: 1px solid #dfe1e6; border-radius: 8px; margin-top: 12px; }
-  .check { font-weight: 400; }
-  button { margin-top: 14px; padding: 8px 14px; }
-  #saved { color: #006644; font-weight: 700; }
+  :root {
+    --ink: #172b4d; --ink-2: #42526e; --ink-3: #6b778c;
+    --line: #dfe1e6; --bg: #f4f5f7; --card: #ffffff;
+    --blue: #0052cc; --blue-dark: #0747a6;
+    --green: #00875a; --green-bg: #e3fcef;
+    --red: #bf2600; --red-bg: #ffebe6;
+    --violet: #6554c0; --violet-bg: #eae6ff;
+    --shadow: 0 1px 2px rgba(9,30,66,.13), 0 4px 14px rgba(9,30,66,.08);
+  }
+  * { box-sizing: border-box; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    margin: 0; padding: 22px; color: var(--ink); background: var(--bg);
+    -webkit-font-smoothing: antialiased;
+  }
+  .banner {
+    display: none; align-items: center; gap: 8px; max-width: 680px; margin: 0 auto 14px;
+    background: #fffae6; border: 1px solid #ffe380; color: #5f3e00;
+    padding: 8px 12px; border-radius: 8px; font-size: 12px; font-weight: 600;
+  }
+  .wrap { max-width: 680px; margin: 0 auto; }
+  header.hero { display: flex; align-items: center; gap: 14px; margin-bottom: 6px; }
+  .logo {
+    width: 46px; height: 46px; border-radius: 12px; flex: none; display: grid; place-items: center;
+    background: linear-gradient(135deg, #0052cc, #2684ff); box-shadow: var(--shadow);
+  }
+  h1 { font-size: 24px; margin: 0; letter-spacing: -.3px; }
+  .tagline { color: var(--ink-2); font-size: 13.5px; margin-top: 2px; }
+  .card {
+    background: var(--card); border: 1px solid var(--line); border-radius: 12px;
+    box-shadow: var(--shadow); padding: 20px; margin-top: 16px;
+    animation: rise .45s cubic-bezier(.2,.8,.3,1) both;
+  }
+  @keyframes rise { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+  .card h2 { font-size: 15px; margin: 0 0 4px; display: flex; align-items: center; gap: 8px; }
+  .card .desc { font-size: 13px; color: var(--ink-2); line-height: 1.55; margin: 0 0 14px; }
+  .score-row { display: flex; align-items: center; gap: 16px; }
+  input[type="range"] { flex: 1; accent-color: var(--blue); height: 28px; cursor: pointer; }
+  .score-box { display: flex; align-items: center; gap: 6px; }
+  input[type="number"] {
+    width: 76px; padding: 9px 10px; font-size: 16px; font-weight: 800; text-align: center; color: var(--ink);
+    border: 2px solid var(--line); border-radius: 8px; background: #fafbfc; outline: none;
+  }
+  input[type="number"]:focus { border-color: var(--blue); background: #fff; }
+  .score-note { font-size: 12.5px; color: var(--ink-3); margin-top: 6px; }
+  .score-note b { color: var(--ink-2); }
+  input[type="text"] {
+    width: 100%; padding: 10px 12px; font-size: 14px; color: var(--ink);
+    border: 2px solid var(--line); border-radius: 8px; background: #fafbfc; outline: none;
+    transition: border-color .15s, background .15s;
+  }
+  input[type="text"]:focus { border-color: var(--blue); background: #fff; }
+  code { background: #f4f5f7; border: 1px solid var(--line); border-radius: 5px; padding: 1px 6px; font-size: 12.5px; }
+  .rows { display: flex; flex-direction: column; gap: 8px; }
+  .row {
+    display: flex; align-items: center; gap: 12px; padding: 11px 13px; cursor: pointer;
+    border: 1px solid var(--line); border-radius: 10px; background: #fff; transition: border-color .12s, background .12s;
+  }
+  .row:hover { border-color: #b3bac5; }
+  .row.on { border-color: var(--blue); background: #f0f6ff; }
+  .row .meta { flex: 1; min-width: 0; }
+  .row .name { font-size: 13.5px; font-weight: 700; }
+  .row .sub { font-size: 12px; color: var(--ink-2); margin-top: 1px; line-height: 1.4; }
+  .switch { position: relative; width: 40px; height: 22px; flex: none; }
+  .switch input { opacity: 0; width: 0; height: 0; position: absolute; }
+  .track {
+    position: absolute; inset: 0; border-radius: 999px; background: #dfe1e6; transition: background .18s;
+  }
+  .track::after {
+    content: ""; position: absolute; top: 3px; left: 3px; width: 16px; height: 16px; border-radius: 50%;
+    background: #fff; box-shadow: 0 1px 3px rgba(9,30,66,.3); transition: left .18s;
+  }
+  .switch input:checked + .track { background: var(--blue); }
+  .switch input:checked + .track::after { left: 21px; }
+  .savebar {
+    position: sticky; bottom: 14px; margin-top: 18px; display: flex; align-items: center; gap: 14px;
+    background: var(--card); border: 1px solid var(--line); border-radius: 12px; box-shadow: var(--shadow); padding: 13px 16px;
+  }
+  button.primary {
+    padding: 10px 20px; font-size: 14px; font-weight: 700; color: #fff; cursor: pointer;
+    background: var(--blue); border: none; border-radius: 8px; transition: background .15s;
+    display: inline-flex; align-items: center; gap: 8px;
+  }
+  button.primary:hover { background: var(--blue-dark); }
+  button.primary.saved { background: var(--green); }
+  #savedMsg { font-size: 13px; color: var(--ink-3); font-weight: 600; }
+  .foot { margin-top: 16px; font-size: 11px; color: var(--ink-3); text-align: center; font-weight: 600; letter-spacing: .3px; }
 </style>
 </head>
 <body>
-  <div id="demoBanner" class="banner">Demo mode — settings are not persisted.</div>
-  <h2>ShipShape settings</h2>
-  <form id="form">
-    <label for="minScore">Minimum readiness score (0–100)</label>
-    <input id="minScore" type="number" min="0" max="100" required />
-    <label for="acLabel">Acceptance-criteria label</label>
-    <input id="acLabel" type="text" required />
-    <fieldset><legend>Required checks (must pass regardless of score)</legend><div id="required"></div></fieldset>
-    <fieldset><legend>Disabled checks</legend><div id="disabled"></div></fieldset>
-    <button type="submit">Save settings</button>
-    <span id="saved"></span>
-  </form>
+  <div id="demoBanner" class="banner">
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M12 3 2.5 20h19L12 3Z" fill="#FF991F" stroke="#7A4A00" stroke-width="1.4"/><rect x="11" y="9" width="2" height="6" rx="1" fill="#7A4A00"/><circle cx="12" cy="17.4" r="1.15" fill="#7A4A00"/></svg>
+    Demo mode — settings are not persisted.
+  </div>
+
+  <div class="wrap">
+    <header class="hero">
+      <div class="logo">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none"><path d="M12 2 3 6v6c0 5 3.9 8.7 9 10 5.1-1.3 9-5 9-10V6l-9-4Z" fill="#fff" opacity=".28"/><path d="m8.2 12.2 2.6 2.6 5-5.4" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </div>
+      <div>
+        <h1>ShipShape settings</h1>
+        <div class="tagline">Tune the readiness rules for this Jira site. Changes apply to every score, panel and release board.</div>
+      </div>
+    </header>
+
+    <form id="form">
+      <div class="card">
+        <h2>Release gate</h2>
+        <p class="desc">An issue must reach this score <em>and</em> pass every required check to be called READY.</p>
+        <div class="score-row">
+          <input id="minScoreRange" type="range" min="0" max="100" step="1" />
+          <div class="score-box">
+            <input id="minScore" type="number" min="0" max="100" required />
+          </div>
+        </div>
+        <div class="score-note" id="scoreNote"></div>
+      </div>
+
+      <div class="card">
+        <h2>Acceptance criteria</h2>
+        <p class="desc">The acceptance-criteria check passes when the description contains criteria text, <em>or</em> when the issue carries this label:</p>
+        <input id="acLabel" type="text" required />
+        <div class="score-note">Default: <code>acceptance-criteria</code></div>
+      </div>
+
+      <div class="card">
+        <h2>Required checks — the veto</h2>
+        <p class="desc">A required check that fails locks the verdict at NOT READY, no matter how high the numeric score climbs. This is the rule that keeps the verdict honest.</p>
+        <div class="rows" id="required"></div>
+      </div>
+
+      <div class="card">
+        <h2>Disabled checks</h2>
+        <p class="desc">Turn a check off if it does not fit your workflow. Disabled checks are skipped entirely — they neither pass nor fail.</p>
+        <div class="rows" id="disabled"></div>
+      </div>
+
+      <div class="savebar">
+        <button id="saveBtn" class="primary" type="submit">Save settings</button>
+        <span id="savedMsg">Stored in Forge app storage — no Jira data is ever written.</span>
+      </div>
+    </form>
+
+    <div class="foot">SHIPSHAPE · READ-ONLY AGAINST JIRA · SCOPES: read:jira-work + storage:app</div>
+  </div>
+
   <script src="./bridge.bundle.js"></script>
   <script src="./bridge.js"></script>
   <script src="./app.js"></script>
