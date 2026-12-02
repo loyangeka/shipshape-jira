@@ -29,6 +29,16 @@
         { key: 'DEMO-102', score: 86, ready: true, verdict: 'READY', missing: [], checks: [] },
         { key: 'DEMO-103', score: 86, ready: true, verdict: 'READY', missing: [], checks: [] },
       ],
+      trend: {
+        points: [
+          { date: '2026-11-28', total: 3, readyCount: 0, avgScore: 41 },
+          { date: '2026-11-29', total: 3, readyCount: 1, avgScore: 52 },
+          { date: '2026-11-30', total: 3, readyCount: 1, avgScore: 58 },
+          { date: '2026-12-01', total: 3, readyCount: 2, avgScore: 71 },
+          { date: '2026-12-02', total: 3, readyCount: 2, avgScore: 78 },
+        ],
+        forecast: { status: 'on-track', points: 5, readyPerDay: 0.5, scorePerDay: 9.25, daysToReady: 2, remaining: 1 },
+      },
     },
     getConfig: { minScore: 70, acLabel: 'acceptance-criteria', required: ['blockers-resolved'], disabled: [], weights: {} },
     saveConfig: { minScore: 70, acLabel: 'acceptance-criteria', required: ['blockers-resolved'], disabled: [], weights: {} },
