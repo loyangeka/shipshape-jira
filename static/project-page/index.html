@@ -5,25 +5,154 @@
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>ShipShape Release Board</title>
 <style>
-  body { font-family: -apple-system, "Segoe UI", Arial, sans-serif; margin: 16px; color: #172b4d; }
-  .banner { background: #fff7d6; border: 1px solid #ffe380; padding: 6px 10px; border-radius: 6px; font-size: 12px; display: none; }
-  .cards { display: flex; gap: 10px; flex-wrap: wrap; margin: 12px 0; }
-  .card { border: 1px solid #dfe1e6; border-radius: 8px; padding: 10px 14px; min-width: 110px; }
-  .card b { font-size: 22px; display: block; }
-  table { border-collapse: collapse; width: 100%; }
-  td, th { border-bottom: 1px solid #dfe1e6; padding: 6px 8px; text-align: left; font-size: 13px; }
-  input, button { padding: 7px 10px; font-size: 14px; }
-  .ready { color: #006644; font-weight: 700; } .notready { color: #bf2600; font-weight: 700; }
+  :root {
+    --ink: #172b4d; --ink-2: #42526e; --ink-3: #6b778c;
+    --line: #dfe1e6; --bg: #f4f5f7; --card: #ffffff;
+    --blue: #0052cc; --blue-dark: #0747a6;
+    --green: #00875a; --green-bright: #36b37e; --green-bg: #e3fcef;
+    --red: #bf2600; --red-bright: #ff5630; --red-bg: #ffebe6;
+    --amber-bg: #fffae6;
+    --shadow: 0 1px 2px rgba(9,30,66,.13), 0 4px 14px rgba(9,30,66,.08);
+  }
+  * { box-sizing: border-box; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    margin: 0; padding: 22px; color: var(--ink); background: var(--bg);
+    -webkit-font-smoothing: antialiased;
+  }
+  .banner {
+    display: none; align-items: center; gap: 8px; max-width: 1060px; margin: 0 auto 14px;
+    background: var(--amber-bg); border: 1px solid #ffe380; color: #5f3e00;
+    padding: 8px 12px; border-radius: 8px; font-size: 12px; font-weight: 600;
+  }
+  .wrap { max-width: 1060px; margin: 0 auto; }
+  header.hero { display: flex; align-items: center; gap: 14px; margin-bottom: 4px; }
+  .logo {
+    width: 46px; height: 46px; border-radius: 12px; flex: none; display: grid; place-items: center;
+    background: linear-gradient(135deg, #0052cc, #2684ff); box-shadow: var(--shadow);
+  }
+  h1 { font-size: 24px; margin: 0; letter-spacing: -.3px; }
+  .tagline { color: var(--ink-2); font-size: 13.5px; margin-top: 2px; }
+  .panel {
+    background: var(--card); border: 1px solid var(--line); border-radius: 12px;
+    box-shadow: var(--shadow); padding: 18px; margin-top: 16px;
+    animation: rise .45s cubic-bezier(.2,.8,.3,1) both;
+  }
+  @keyframes rise { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+  form.check { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+  form.check label { font-size: 13px; font-weight: 700; color: var(--ink-2); }
+  input#version {
+    flex: 1; min-width: 200px; padding: 10px 12px; font-size: 14px; color: var(--ink);
+    border: 2px solid var(--line); border-radius: 8px; background: #fafbfc; outline: none;
+    transition: border-color .15s, background .15s;
+  }
+  input#version:focus { border-color: var(--blue); background: #fff; }
+  button.primary {
+    padding: 10px 18px; font-size: 14px; font-weight: 700; color: #fff; cursor: pointer;
+    background: var(--blue); border: none; border-radius: 8px; display: inline-flex; align-items: center; gap: 8px;
+    transition: background .15s, transform .05s;
+  }
+  button.primary:hover { background: var(--blue-dark); }
+  button.primary:active { transform: translateY(1px); }
+  button.primary[disabled] { opacity: .65; cursor: default; }
+  .spinner {
+    width: 14px; height: 14px; border-radius: 50%; display: none;
+    border: 2px solid rgba(255,255,255,.4); border-top-color: #fff; animation: spin .7s linear infinite;
+  }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  .verdict-banner {
+    display: none; align-items: center; gap: 14px; border-radius: 12px; padding: 16px 18px; margin-top: 18px;
+    animation: rise .45s cubic-bezier(.2,.8,.3,1) both;
+  }
+  .verdict-banner.ok { background: var(--green-bg); border: 1px solid #abf5d1; }
+  .verdict-banner.bad { background: var(--red-bg); border: 1px solid #ffbdad; }
+  .verdict-banner .big { font-size: 19px; font-weight: 800; letter-spacing: .2px; }
+  .verdict-banner.ok .big { color: var(--green); }
+  .verdict-banner.bad .big { color: var(--red); }
+  .verdict-banner .small { font-size: 13px; color: var(--ink-2); margin-top: 2px; }
+  .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 12px; margin-top: 16px; }
+  .card {
+    background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px;
+    animation: rise .5s cubic-bezier(.2,.8,.3,1) both;
+  }
+  .card .num { font-size: 30px; font-weight: 800; letter-spacing: -.5px; line-height: 1.05; }
+  .card .cap { font-size: 11px; font-weight: 700; letter-spacing: 1px; color: var(--ink-3); text-transform: uppercase; margin-top: 4px; }
+  .card.green .num { color: var(--green); } .card.red .num { color: var(--red); }
+  .stack { display: flex; height: 10px; border-radius: 999px; overflow: hidden; background: #ebecf0; margin-top: 16px; }
+  .stack > div { height: 100%; transition: width 1s cubic-bezier(.2,.8,.3,1); }
+  .stack-cap { display: flex; justify-content: space-between; font-size: 11.5px; color: var(--ink-3); font-weight: 600; margin-top: 5px; }
+  .blockers { margin-top: 18px; }
+  .blockers h3, .issues h3 { font-size: 13px; letter-spacing: .8px; text-transform: uppercase; color: var(--ink-2); margin: 0 0 9px; }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+  .chip {
+    display: inline-flex; align-items: center; gap: 7px; font-size: 12.5px; font-weight: 600;
+    background: var(--red-bg); color: var(--red); border: 1px solid #ffbdad; border-radius: 999px; padding: 5px 11px;
+  }
+  .chip .n { background: var(--red-bright); color: #fff; font-size: 11px; font-weight: 800; border-radius: 999px; padding: 1px 7px; }
+  .chip.miss { background: #f4f5f7; color: var(--ink-2); border-color: var(--line); font-weight: 600; font-size: 11.5px; padding: 3px 8px; }
+  .issues { margin-top: 20px; }
+  table { border-collapse: separate; border-spacing: 0; width: 100%; background: #fff; border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
+  th {
+    text-align: left; font-size: 11px; letter-spacing: 1px; text-transform: uppercase; color: var(--ink-3);
+    padding: 11px 14px; background: #fafbfc; border-bottom: 1px solid var(--line);
+  }
+  td { padding: 11px 14px; font-size: 13.5px; border-bottom: 1px solid #ebecf0; vertical-align: middle; }
+  tr:last-child td { border-bottom: none; }
+  tbody tr { animation: rise .5s cubic-bezier(.2,.8,.3,1) both; transition: background .12s; }
+  tbody tr:hover { background: #f8f9fb; }
+  td.key { font-weight: 800; white-space: nowrap; }
+  .scorecell { display: flex; align-items: center; gap: 9px; min-width: 130px; }
+  .scorebar { flex: 1; height: 6px; background: #ebecf0; border-radius: 999px; overflow: hidden; }
+  .scorebar > div { height: 100%; border-radius: 999px; }
+  .scoreval { font-weight: 800; width: 28px; text-align: right; }
+  .vpill { display: inline-flex; font-size: 11px; font-weight: 800; letter-spacing: .5px; padding: 4px 9px; border-radius: 999px; white-space: nowrap; }
+  .vpill.ready { background: var(--green-bg); color: var(--green); }
+  .vpill.notready { background: var(--red-bg); color: var(--red); }
+  .empty, .error {
+    display: none; margin-top: 18px; border-radius: 12px; padding: 20px; text-align: center;
+    font-size: 14px; line-height: 1.55;
+  }
+  .empty { background: #fafbfc; border: 1px dashed var(--line); color: var(--ink-2); }
+  .error { background: var(--red-bg); border: 1px solid #ffbdad; color: var(--red); font-weight: 600; }
+  .skel { border-radius: 12px; height: 92px; margin-top: 16px; background: linear-gradient(90deg, #ebecf0 25%, #f4f5f7 50%, #ebecf0 75%); background-size: 200% 100%; animation: shimmer 1.2s infinite; display: none; }
+  @keyframes shimmer { from { background-position: 200% 0; } to { background-position: -200% 0; } }
+  .foot { margin-top: 16px; font-size: 11px; color: var(--ink-3); text-align: center; font-weight: 600; letter-spacing: .3px; }
 </style>
 </head>
 <body>
-  <div id="demoBanner" class="banner">Demo mode — not connected to Jira. Data below is sample data.</div>
-  <h2>Release readiness board</h2>
-  <form id="form">
-    <input id="version" placeholder="Fix version, e.g. 1.4.0" required />
-    <button type="submit">Check version</button>
-  </form>
-  <div id="out"></div>
+  <div id="demoBanner" class="banner">
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M12 3 2.5 20h19L12 3Z" fill="#FF991F" stroke="#7A4A00" stroke-width="1.4"/><rect x="11" y="9" width="2" height="6" rx="1" fill="#7A4A00"/><circle cx="12" cy="17.4" r="1.15" fill="#7A4A00"/></svg>
+    Demo mode — not connected to Jira. Showing sample data.
+  </div>
+
+  <div class="wrap">
+    <header class="hero">
+      <div class="logo">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none"><path d="M12 2 3 6v6c0 5 3.9 8.7 9 10 5.1-1.3 9-5 9-10V6l-9-4Z" fill="#fff" opacity=".28"/><path d="m8.2 12.2 2.6 2.6 5-5.4" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </div>
+      <div>
+        <h1>Release readiness board</h1>
+        <div class="tagline">Pick a fix version — ShipShape scores every issue in it and calls the release: ready, or not.</div>
+      </div>
+    </header>
+
+    <div class="panel">
+      <form id="form" class="check">
+        <label for="version">Fix version</label>
+        <input id="version" placeholder="e.g. v1.0" required autocomplete="off" />
+        <button id="submitBtn" class="primary" type="submit"><span class="spinner" id="spinner"></span>Check version</button>
+      </form>
+
+      <div id="verdictBanner" class="verdict-banner"></div>
+      <div id="skel" class="skel"></div>
+      <div id="out"></div>
+      <div id="empty" class="empty"></div>
+      <div id="error" class="error"></div>
+    </div>
+
+    <div class="foot">SHIPSHAPE · SCORED LIVE FROM JIRA · REQUIRED CHECKS CAN VETO A RELEASE</div>
+  </div>
+
   <script src="./bridge.bundle.js"></script>
   <script src="./bridge.js"></script>
   <script src="./app.js"></script>
