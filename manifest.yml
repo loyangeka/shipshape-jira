@@ -59,13 +59,11 @@ modules:
       name: Get release readiness
       function: rovoAction
       actionVerb: GET
-      description: >
+      description: >-
         Returns the live ShipShape readiness verdict for one Jira fix
-        version: ready/not-ready counts, average score, the top blocking
-        checks, each not-ready issue with what it is missing, and the
-        readiness forecast when enough trend history exists. Use this
-        whenever a user asks whether a version is ready to ship or what
-        is blocking a release.
+        version: ready and not-ready counts, average score, top blocking
+        checks, what each blocked issue is missing, and the readiness
+        forecast when trend history exists.
       inputs:
         versionName:
           title: Fix version name
