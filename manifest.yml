@@ -1,5 +1,5 @@
 # ShipShape — Release Readiness for Jira
-# Atlassian Forge app manifest (Codegeist 2026 prototype).
+# Atlassian Forge app manifest (Codegeist 2026).
 #
 # Before deploying: run `forge register` once — it replaces the app id
 # below with your own app id. No secrets live in this file; runtime
@@ -30,9 +30,59 @@ modules:
       title: ShipShape Settings
       icon: resource:adminPage;icon.svg
       useAsConfig: true
+  rovo:agent:
+    - key: shipshape-advisor
+      name: ShipShape Release Advisor
+      description: Answers "is this version ready to ship, and what is blocking it?" from live ShipShape readiness scores.
+      prompt: >
+        You are the ShipShape Release Advisor. You answer questions about
+        whether a Jira fix version is ready to ship, using only the data
+        returned by the release-readiness action — never invent scores,
+        issues, or blockers. When the user names a fix version (for
+        example "v1.0" or "1.4.0"), call the release-readiness action
+        with that exact version name. If no version is named, ask which
+        fix version they mean. Structure every answer as: (1) the
+        verdict first — READY TO SHIP or NOT READY, with the counts and
+        average score; (2) the top blockers across the release; (3) the
+        specific issues that are not ready and what each one is missing;
+        (4) the forecast, when the action returns one with status
+        "on-track" or "stalled" — when the forecast status is
+        "collecting" or "no-data", say the trend is still collecting
+        instead of guessing a date.
+      conversationStarters:
+        - Is our next version ready to ship?
+        - What is blocking this release?
+      actions:
+        - release-readiness
+  action:
+    - key: release-readiness
+      name: Get release readiness
+      function: rovoAction
+      actionVerb: GET
+      description: >
+        Returns the live ShipShape readiness verdict for one Jira fix
+        version: ready/not-ready counts, average score, the top blocking
+        checks, each not-ready issue with what it is missing, and the
+        readiness forecast when enough trend history exists. Use this
+        whenever a user asks whether a version is ready to ship or what
+        is blocking a release.
+      inputs:
+        versionName:
+          title: Fix version name
+          type: string
+          required: true
+          description: The exact name of the Jira fix version to evaluate, for example "v1.0".
+  scheduledTrigger:
+    - key: daily-snapshot
+      function: snapshotter
+      interval: day
   function:
     - key: resolver
       handler: index.handler
+    - key: rovoAction
+      handler: index.rovoReadiness
+    - key: snapshotter
+      handler: index.snapshotAll
 
 resources:
   - key: issuePanel
