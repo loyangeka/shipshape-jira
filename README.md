@@ -96,8 +96,13 @@ an identifier, not a credential.
 ## Honest status
 
 - ✅ Scoring engine, Jira payload mapping, resolvers, admin config
-  storage, all three Custom UI screens.
-- ✅ 17 local unit tests + structural manifest checks + secret scan.
+  storage, all three Custom UI screens (polished Atlassian-grade UI).
+- ✅ **Rovo agent** ("ShipShape Release Advisor") backed by a GET action
+  that answers release-readiness questions from live scores, plus a
+  **readiness trend & forecast**: daily snapshots per fix version
+  (scheduled trigger + snapshot-on-view) with an honest days-to-ready
+  estimate on the release board.
+- ✅ 24 local unit tests + structural manifest checks + secret scan.
 - ✅ Production bridge bundles build cleanly (`npm run build:bridge`);
   `src/index.js` loads against the real `@forge/api` / `@forge/resolver`.
 - ✅ **Live in a real Jira tenant:** registered, deployed, and
