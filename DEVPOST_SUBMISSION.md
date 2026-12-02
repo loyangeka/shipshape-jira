@@ -55,6 +55,27 @@ due date · no open blockers · subtasks completed. Checks are
 weighted; required checks act as vetoes — by default, an unresolved
 blocker makes an issue NOT READY even at a numeric score of 100.
 
+## What makes ShipShape different
+
+Two things a checklist app does not do:
+
+1. **A Rovo agent that answers the release question in plain words.**
+   ShipShape ships a Rovo agent — the *ShipShape Release Advisor* —
+   backed by a Forge action (`GET` release-readiness). Ask Rovo *"Is
+   v1.0 ready to ship, and what is blocking it?"* and the agent calls
+   the action, which computes the live verdict and returns the counts,
+   the top blocking checks, every not-ready issue with what it is
+   missing, and the forecast. The agent is prompted to answer verdict
+   first and to never invent data — it narrates only what the action
+   returned.
+2. **A readiness trend with an honest forecast.** Every day (scheduled
+   trigger) and every time the board is opened, ShipShape snapshots the
+   version's score into Forge storage. The release board charts the
+   average score over time and forecasts days-to-ready from the actual
+   fix rate — and when there is not yet enough history, it says
+   "collecting data" instead of faking a date. Teams stop asking "are
+   we nearly ready?" and start seeing it.
+
 ## How it works — Forge architecture
 
 ShipShape is built entirely on Atlassian Forge (Node.js 22 runtime)
