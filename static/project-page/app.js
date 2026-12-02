@@ -13,6 +13,79 @@
   };
   const label = (id) => LABELS[id] || id;
 
+  const trendBox = document.getElementById('trend');
+
+  function renderTrend(r) {
+    trendBox.innerHTML = '';
+    const t = r.trend;
+    if (!t || !t.points) return;
+    const pts = t.points;
+    const f = t.forecast || { status: 'no-data', points: 0 };
+    trendBox.style.display = 'block';
+    trendBox.appendChild(el('h3', null, 'Readiness trend & forecast'));
+
+    const grid = el('div', 'trend-grid');
+
+    // --- Chart card: average score over time (inline SVG) ---
+    const chartCard = el('div', 'chart-card');
+    if (pts.length >= 2) {
+      const W = 560, H = 170, pL = 34, pR = 12, pT = 12, pB = 24;
+      const iw = W - pL - pR, ih = H - pT - pB;
+      const x = (i) => pL + (i / (pts.length - 1)) * iw;
+      const y = (s) => pT + ih - (Math.max(0, Math.min(100, s)) / 100) * ih;
+      let svg = '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="Average readiness score over time">';
+      for (const gy of [0, 50, 100]) {
+        svg += '<line x1="' + pL + '" y1="' + y(gy) + '" x2="' + (W - pR) + '" y2="' + y(gy) + '" stroke="#EBECF0" stroke-width="1"/>' +
+          '<text x="' + (pL - 6) + '" y="' + (y(gy) + 4) + '" font-size="10" fill="#6B778C" text-anchor="end" font-weight="600">' + gy + '</text>';
+      }
+      const line = pts.map((p, i) => x(i).toFixed(1) + ',' + y(p.avgScore).toFixed(1)).join(' ');
+      svg += '<polyline points="' + line + '" fill="none" stroke="#0052CC" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>';
+      pts.forEach((p, i) => {
+        svg += '<circle cx="' + x(i) + '" cy="' + y(p.avgScore) + '" r="4" fill="#fff" stroke="#0052CC" stroke-width="2.5"><title>' +
+          p.date + ' — avg ' + p.avgScore + ', ' + p.readyCount + '/' + p.total + ' ready</title></circle>';
+      });
+      svg += '<text x="' + pL + '" y="' + (H - 6) + '" font-size="10" fill="#6B778C" font-weight="600">' + pts[0].date.slice(5) + '</text>';
+      svg += '<text x="' + (W - pR) + '" y="' + (H - 6) + '" font-size="10" fill="#6B778C" font-weight="600" text-anchor="end">' + pts[pts.length - 1].date.slice(5) + '</text>';
+      svg += '</svg>';
+      chartCard.innerHTML = svg;
+      const cap = el('div', 'stack-cap');
+      cap.appendChild(el('span', null, 'Average score per snapshot'));
+      cap.appendChild(el('span', null, pts.length + ' snapshot' + (pts.length === 1 ? '' : 's')));
+      chartCard.appendChild(cap);
+    } else {
+      const note = el('div', 'f-sub',
+        'The trend chart appears after the second daily snapshot. ShipShape snapshots this version every day and every time this board is opened.');
+      note.style.fontSize = '13px';
+      chartCard.appendChild(el('div', 'f-title', 'Trend'));
+      chartCard.appendChild(note);
+    }
+    grid.appendChild(chartCard);
+
+    // --- Forecast card ---
+    const fc = el('div', 'forecast-card');
+    fc.appendChild(el('div', 'f-title', 'Forecast'));
+    let big, cls, sub;
+    if (f.status === 'ready') {
+      big = 'Ready now'; cls = 'ok';
+      sub = 'Every issue in this version passes the readiness rules.';
+    } else if (f.status === 'on-track') {
+      big = '± ' + f.daysToReady + ' day' + (f.daysToReady === 1 ? '' : 's') + ' to ready'; cls = 'ok';
+      sub = f.remaining + ' issue' + (f.remaining === 1 ? '' : 's') + ' left, closing at ' + f.readyPerDay +
+        '/day (score ' + (f.scorePerDay >= 0 ? '+' : '') + f.scorePerDay + '/day) across ' + f.points + ' snapshots.';
+    } else if (f.status === 'stalled') {
+      big = 'Stalled'; cls = 'bad';
+      sub = 'No net progress across ' + f.points + ' snapshots — ' + f.remaining + ' issues still not ready. The blockers above need owners.';
+    } else {
+      big = 'Collecting data'; cls = 'warn';
+      sub = 'One snapshot so far. The forecast appears once ShipShape has at least two days of history for this version.';
+    }
+    fc.appendChild(el('div', 'f-big ' + cls, big));
+    fc.appendChild(el('div', 'f-sub', sub));
+    grid.appendChild(fc);
+
+    trendBox.appendChild(grid);
+  }
+
   const out = document.getElementById('out');
   const banner = document.getElementById('verdictBanner');
   const emptyBox = document.getElementById('empty');
@@ -34,6 +107,8 @@
     if (!versionName) return;
 
     out.innerHTML = '';
+    trendBox.innerHTML = '';
+    trendBox.style.display = 'none';
     banner.style.display = 'none';
     emptyBox.style.display = 'none';
     errorBox.style.display = 'none';
@@ -164,6 +239,8 @@
       table.appendChild(tbody);
       sec.appendChild(table);
       out.appendChild(sec);
+
+      renderTrend(r);
     } catch (err) {
       skel.style.display = 'none';
       btn.disabled = false;
